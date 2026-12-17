@@ -1,0 +1,582 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoadSafe | Road Safety Awareness</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #08121f;
+    color: white;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,18,31,.95);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #26394d;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #35e0a1;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover { color: #35e0a1; }
+
+.hero {
+    min-height: 580px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg,rgba(8,18,31,.98),rgba(8,18,31,.55)),
+    url("https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1600")
+    center/cover;
+}
+
+.hero-content { max-width: 650px; }
+
+.hero h1 {
+    font-size: clamp(38px,6vw,68px);
+    line-height: 1.1;
+}
+
+.hero h1 span { color: #35e0a1; }
+
+.hero p {
+    color: #c4d1df;
+    margin: 25px 0;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #35e0a1;
+    color: #07131e;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    background: #78f5c2;
+}
+
+section { padding: 75px 8%; }
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9aafc2;
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #122337;
+    border: 1px solid #263e54;
+    padding: 28px;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #35e0a1;
+}
+
+.card .emoji { font-size: 42px; }
+
+.card h3 { margin: 15px 0; color: #35e0a1; }
+
+.card p {
+    color: #b6c6d6;
+    line-height: 1.7;
+}
+
+.rules { background: #0d1b2c; }
+
+.sign {
+    text-align: center;
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.signal-box {
+    max-width: 400px;
+    margin: auto;
+    background: #14283c;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.traffic-light {
+    background: #070b10;
+    width: 100px;
+    padding: 15px;
+    margin: 20px auto;
+    border-radius: 20px;
+}
+
+.light {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin: 10px auto;
+    background: #303b47;
+}
+
+#red.active { background: #ff3434; box-shadow: 0 0 20px red; }
+#yellow.active { background: #ffcc33; box-shadow: 0 0 20px orange; }
+#green.active { background: #24e78c; box-shadow: 0 0 20px green; }
+
+.quiz-box {
+    max-width: 650px;
+    margin: auto;
+    background: #122337;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.quiz-box h3 { margin-bottom: 20px; }
+
+.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 15px;
+    margin: 10px 0;
+    background: #20374e;
+    color: white;
+    border: 1px solid #38536e;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.option:hover { background: #31506a; }
+
+#feedback {
+    margin-top: 15px;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+.game-box {
+    text-align: center;
+    background: #122337;
+    padding: 35px;
+    max-width: 600px;
+    margin: auto;
+    border-radius: 15px;
+}
+
+#gameMessage {
+    font-size: 22px;
+    margin: 25px 0;
+    color: #35e0a1;
+}
+
+footer {
+    padding: 30px;
+    background: #050c14;
+    text-align: center;
+    color: #91a4b7;
+}
+
+@media(max-width:700px) {
+    header { flex-direction: column; gap: 15px; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    nav a { margin: 0; }
+    .hero { padding: 80px 7%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚦 RoadSafe</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#rules">Rules</a>
+        <a href="#signs">Signs</a>
+        <a href="#signal">Signal</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#game">Game</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Every Road Has a <span>Responsibility.</span></h1>
+        <p>
+            Road safety is not just a rule. It is a responsibility.
+            Learn traffic rules, understand road signs and help
+            make every journey safer.
+        </p>
+        <a href="#rules" class="btn">Explore Safety →</a>
+    </div>
+</div>
+
+<!-- RULES -->
+<section class="rules" id="rules">
+    <h2 class="section-title">Essential Road Safety Rules</h2>
+    <p class="subtitle">Small safety habits can prevent serious accidents.</p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="emoji">🪖</div>
+            <h3>Wear a Helmet</h3>
+            <p>Wear a properly fastened, certified helmet when riding a two-wheeler.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🚗</div>
+            <h3>Seat Belt</h3>
+            <p>Wear your seat belt on every journey, including short trips.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📵</div>
+            <h3>Avoid Mobile Phones</h3>
+            <p>Never use a handheld mobile phone while driving.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🚸</div>
+            <h3>Pedestrian Safety</h3>
+            <p>Use pedestrian crossings and follow traffic signals.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🐢</div>
+            <h3>Control Your Speed</h3>
+            <p>Follow speed limits and adjust your speed to road conditions.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🍺</div>
+            <h3>Never Drink and Drive</h3>
+            <p>Never drive under the influence of alcohol or drugs.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ROAD SIGNS -->
+<section id="signs">
+    <h2 class="section-title">Know Your Road Signs</h2>
+    <p class="subtitle">Recognize important traffic signs.</p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="sign">🛑</div>
+            <h3>Stop</h3>
+            <p>Come to a complete stop and proceed only when safe.</p>
+        </div>
+
+        <div class="card">
+            <div class="sign">🚫</div>
+            <h3>No Entry</h3>
+            <p>Vehicles must not enter this road.</p>
+        </div>
+
+        <div class="card">
+            <div class="sign">⚠️</div>
+            <h3>Warning</h3>
+            <p>Be alert for possible road hazards ahead.</p>
+        </div>
+
+        <div class="card">
+            <div class="sign">🚸</div>
+            <h3>School Ahead</h3>
+            <p>Slow down and watch for children crossing.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TRAFFIC SIGNAL -->
+<section class="rules" id="signal">
+    <h2 class="section-title">Interactive Traffic Signal</h2>
+    <p class="subtitle">Understand the meaning of traffic lights.</p>
+
+    <div class="signal-box">
+        <h3>Traffic Light Simulator</h3>
+
+        <div class="traffic-light">
+            <div class="light" id="red"></div>
+            <div class="light" id="yellow"></div>
+            <div class="light" id="green"></div>
+        </div>
+
+        <h3 id="signalText">Click a signal below</h3>
+
+        <button class="btn" onclick="setSignal('red')">RED</button>
+        <button class="btn" onclick="setSignal('yellow')">YELLOW</button>
+        <button class="btn" onclick="setSignal('green')">GREEN</button>
+    </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+    <h2 class="section-title">Road Safety Quiz</h2>
+    <p class="subtitle">Test your road safety knowledge!</p>
+
+    <div class="quiz-box">
+        <h3 id="question">Loading question...</h3>
+        <div id="options"></div>
+        <p id="feedback"></p>
+        <p id="score" style="margin-top:15px;color:#35e0a1">
+            Score: 0
+        </p>
+        <button class="btn" onclick="nextQuestion()" id="nextBtn" style="display:none">
+            Next Question →
+        </button>
+    </div>
+</section>
+
+<!-- GAME -->
+<section class="rules" id="game">
+    <h2 class="section-title">Road Safety Reaction Game</h2>
+    <p class="subtitle">Practice paying attention to road safety signals.</p>
+
+    <div class="game-box">
+        <h3>Traffic Signal Challenge</h3>
+        <div id="gameMessage">Press Start to begin!</div>
+        <button class="btn" id="startBtn" onclick="startGame()">Start Game</button>
+        <button class="btn" id="stopBtn" onclick="stopGame()" style="display:none">
+            Stop Game
+        </button>
+        <p id="gameResult" style="margin-top:20px"></p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>🚦 RoadSafe</h3>
+    <p>Drive Carefully. Arrive Safely.</p>
+    <p style="margin-top:10px">© 2026 RoadSafe Awareness Project</p>
+</footer>
+
+<script>
+
+// TRAFFIC SIGNAL
+function setSignal(color) {
+    document.querySelectorAll(".light").forEach(light => {
+        light.classList.remove("active");
+    });
+
+    document.getElementById(color).classList.add("active");
+
+    const messages = {
+        red: "🔴 STOP – Wait behind the stop line.",
+        yellow: "🟡 CAUTION – Prepare to stop safely.",
+        green: "🟢 GO – Proceed only when the way is clear."
+    };
+
+    document.getElementById("signalText").innerText = messages[color];
+}
+
+// QUIZ DATA
+const questions = [
+    {
+        q: "What should you wear while riding a motorcycle?",
+        options: ["Helmet", "Sunglasses only", "Cap", "Nothing"],
+        answer: 0
+    },
+    {
+        q: "What does a red traffic light mean?",
+        options: ["Go", "Stop", "Speed up", "Turn anywhere"],
+        answer: 1
+    },
+    {
+        q: "Should you use your mobile phone while driving?",
+        options: ["Yes", "Only at high speed", "No", "Always"],
+        answer: 2
+    },
+    {
+        q: "Where should pedestrians cross?",
+        options: ["Anywhere", "Zebra crossing", "Middle of traffic", "Blind corners"],
+        answer: 1
+    },
+    {
+        q: "What should you do before changing lanes?",
+        options: ["Check mirrors and blind spots", "Turn suddenly", "Speed up", "Close your eyes"],
+        answer: 0
+    }
+];
+
+let current = 0;
+let points = 0;
+let answered = false;
+
+function loadQuestion() {
+    answered = false;
+    const q = questions[current];
+
+    document.getElementById("question").innerText =
+        `Q${current + 1}. ${q.q}`;
+
+    document.getElementById("options").innerHTML = "";
+
+    q.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "option";
+        button.innerText = option;
+        button.onclick = () => checkAnswer(index);
+        document.getElementById("options").appendChild(button);
+    });
+
+    document.getElementById("feedback").innerText = "";
+    document.getElementById("nextBtn").style.display = "none";
+}
+
+function checkAnswer(selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = questions[current].answer;
+
+    if (selected === correct) {
+        points++;
+        document.getElementById("feedback").innerText =
+            "✅ Correct! Well done!";
+    } else {
+        document.getElementById("feedback").innerText =
+            "❌ Incorrect! Correct answer: " +
+            questions[current].options[correct];
+    }
+
+    document.getElementById("score").innerText =
+        `Score: ${points}/${questions.length}`;
+
+    document.getElementById("nextBtn").style.display = "inline-block";
+}
+
+function nextQuestion() {
+    current++;
+
+    if (current >= questions.length) {
+        document.getElementById("question").innerText =
+            "🎉 Quiz Completed!";
+
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("feedback").innerText =
+            `Your final score is ${points}/${questions.length}`;
+
+        document.getElementById("nextBtn").innerText = "Play Again";
+        document.getElementById("nextBtn").onclick = resetQuiz;
+        return;
+    }
+
+    loadQuestion();
+}
+
+function resetQuiz() {
+    current = 0;
+    points = 0;
+
+    document.getElementById("score").innerText = "Score: 0";
+    document.getElementById("nextBtn").innerText = "Next Question →";
+    document.getElementById("nextBtn").onclick = nextQuestion;
+
+    loadQuestion();
+}
+
+loadQuestion();
+
+// REACTION GAME
+let gameTimer;
+let gameActive = false;
+let gameStep = 0;
+
+const gameSignals = ["🔴 STOP", "🟡 CAUTION", "🟢 GO"];
+
+function startGame() {
+    clearInterval(gameTimer);
+    gameActive = true;
+    gameStep = 0;
+
+    document.getElementById("startBtn").style.display = "none";
+    document.getElementById("stopBtn").style.display = "inline-block";
+    document.getElementById("gameResult").innerText = "";
+
+    showGameSignal();
+}
+
+function showGameSignal() {
+    if (!gameActive) return;
+
+    document.getElementById("gameMessage").innerText =
+        gameSignals[gameStep];
+
+    gameStep++;
+
+    if (gameStep >= gameSignals.length) {
+        clearInterval(gameTimer);
+        gameActive = false;
+
+        document.getElementById("gameResult").innerText =
+            "Challenge completed! You learned all three traffic signals.";
+
+        document.getElementById("startBtn").style.display = "inline-block";
+        document.getElementById("stopBtn").style.display = "none";
+        return;
+    }
+
+    gameTimer = setTimeout(showGameSignal, 1500);
+}
+
+function stopGame() {
+    clearTimeout(gameTimer);
+    gameActive = false;
+
+    document.getElementById("gameMessage").innerText =
+        "Challenge stopped.";
+
+    document.getElementById("startBtn").style.display = "inline-block";
+    document.getElementById("stopBtn").style.display = "none";
+}
+
+</script>
+</body>
+</html>
